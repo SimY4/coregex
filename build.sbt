@@ -56,15 +56,14 @@ lazy val jacocoSettings = Test / jacocoReportSettings := JacocoReportSettings(
 
 ThisBuild / scalaVersion := scala213
 
-releaseTagComment        := s"[sbt release] - releasing ${(ThisBuild / version).value}"
-releaseCommitMessage     := s"[sbt release] - setting version to ${(ThisBuild / version).value}"
-releaseNextCommitMessage := s"[skip ci][sbt release] - new version commit: ${(ThisBuild / version).value}"
-
 lazy val root = (project in file("."))
   .disablePlugins(JacocoPlugin)
   .settings(
-    name           := "coregex-parent",
-    publish / skip := true
+    name                     := "coregex-parent",
+    publish / skip           := true,
+    releaseTagComment        := s"[sbt release] - releasing ${(ThisBuild / version).value}",
+    releaseCommitMessage     := s"[sbt release] - setting version to ${(ThisBuild / version).value}",
+    releaseNextCommitMessage := s"[skip ci][sbt release] - new version commit: ${(ThisBuild / version).value}"
   )
   .autoAggregate
 
