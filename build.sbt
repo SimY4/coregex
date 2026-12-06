@@ -4,11 +4,11 @@ inThisBuild(
   Seq(
     organization     := "com.github.simy4.coregex",
     organizationName := "Alex Simkin",
-    homepage         := Some(url("https://github.com/SimY4/coregex")),
-    licenses += ("Apache-2.0", url("https://www.apache.org/licenses/LICENSE-2.0.txt")),
-    scmInfo := Some(
+    homepage         := Some(uri("https://github.com/SimY4/coregex")),
+    licenses         := List(License.Apache2),
+    scmInfo          := Some(
       ScmInfo(
-        url("https://github.com/SimY4/coregex"),
+        uri("https://github.com/SimY4/coregex"),
         "scm:git@github.com:SimY4/coregex.git"
       )
     ),
@@ -17,10 +17,10 @@ inThisBuild(
         id = "SimY4",
         name = "Alex Simkin",
         email = null,
-        url = url("https://github.com/SimY4")
+        url = uri("https://github.com/SimY4")
       )
     ),
-    releaseNotesURL := Some(url("https://github.com/SimY4/coregex/releases")),
+    releaseNotesURL := Some(uri("https://github.com/SimY4/coregex/releases")),
     versionScheme   := Some("early-semver"),
     startYear       := Some(2021),
     headerEndYear   := Some(2026)
@@ -56,27 +56,16 @@ lazy val jacocoSettings = Test / jacocoReportSettings := JacocoReportSettings(
 
 ThisBuild / scalaVersion := scala213
 
-releaseTagComment        := s"[sbt release] - releasing ${(ThisBuild / version).value}"
-releaseCommitMessage     := s"[sbt release] - setting version to ${(ThisBuild / version).value}"
-releaseNextCommitMessage := s"[skip ci][sbt release] - new version commit: ${(ThisBuild / version).value}"
-
 lazy val root = (project in file("."))
+  .disablePlugins(JacocoPlugin)
   .settings(
-    name           := "coregex-parent",
-    publish / skip := true
+    name                     := "coregex-parent",
+    publish / skip           := true,
+    releaseTagComment        := s"[sbt release] - releasing ${(ThisBuild / version).value}",
+    releaseCommitMessage     := s"[sbt release] - setting version to ${(ThisBuild / version).value}",
+    releaseNextCommitMessage := s"[skip ci][sbt release] - new version commit: ${(ThisBuild / version).value}"
   )
-  .aggregate(
-    core,
-    functionaljavaQuickcheck,
-    hedgehog,
-    jetCheck,
-    jqwik,
-    junitQuickcheck,
-    kotest,
-    scalacheck,
-    vavrTest,
-    zioTest
-  )
+  .autoAggregate
 
 lazy val core = (project in file("core"))
   .settings(
@@ -97,8 +86,8 @@ lazy val functionaljavaQuickcheck = (project in file("functionaljava-quickcheck"
     moduleName  := "coregex-functionaljava-quickcheck",
     description := "Functionaljava quickcheck bindings for coregex library.",
     libraryDependencies ++= Seq(
-      "org.functionaljava" % "functionaljava-quickcheck" % "5.0"    % Provided exclude ("junit", "junit"),
-      "com.github.sbt"     % "junit-interface"           % "0.13.3" % Test
+      ("org.functionaljava" % "functionaljava-quickcheck" % "5.0"    % Provided).exclude("junit" % "junit"),
+      "com.github.sbt"      % "junit-interface"           % "0.13.3" % Test
     ),
     testOptions += Tests.Argument(TestFrameworks.JUnit, "-q", "-v"),
     javaLibSettings(8),
@@ -163,7 +152,7 @@ lazy val junitQuickcheck = (project in file("junit-quickcheck"))
     moduleName  := "coregex-junit-quickcheck",
     description := "JUnit Quickcheck bindings for coregex library.",
     libraryDependencies ++= Seq(
-      "com.pholser"    % "junit-quickcheck-core"       % "1.0"    % Provided exclude ("junit", "junit"),
+      ("com.pholser"   % "junit-quickcheck-core"       % "1.0"    % Provided).exclude("junit" % "junit"),
       "com.pholser"    % "junit-quickcheck-generators" % "1.0"    % Test,
       "org.slf4j"      % "slf4j-simple"                % "1.7.25" % Test,
       "com.github.sbt" % "junit-interface"             % "0.13.3" % Test
