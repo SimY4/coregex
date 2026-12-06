@@ -66,18 +66,7 @@ lazy val root = (project in file("."))
     name           := "coregex-parent",
     publish / skip := true
   )
-  .aggregate(
-    core,
-    functionaljavaQuickcheck,
-    hedgehog,
-    jetCheck,
-    jqwik,
-    junitQuickcheck,
-    kotest,
-    scalacheck,
-    vavrTest,
-    zioTest
-  )
+  .autoAggregate
 
 lazy val core = (project in file("core"))
   .settings(
