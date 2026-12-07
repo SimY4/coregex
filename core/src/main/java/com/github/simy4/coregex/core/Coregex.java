@@ -1096,8 +1096,12 @@ public abstract class Coregex implements Serializable {
     }
 
     @Override
-    void generate(Context ctx) {
-      ctx.append(ctx.ref(ref));
+    void generate(Context ctx) throws RewindException {
+      String group = ctx.ref(ref);
+      if (null == group) {
+        throw new RewindException();
+      }
+      ctx.append(group);
     }
 
     /** {@inheritDoc} */
@@ -1124,7 +1128,7 @@ public abstract class Coregex implements Serializable {
         return false;
       }
       Ref ref = (Ref) o;
-      return ref.equals(ref.ref);
+      return this.ref.equals(ref.ref);
     }
 
     @Override
